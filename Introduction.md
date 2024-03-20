@@ -12,7 +12,7 @@ AI-Dock containers are primarily built for use at [Vast.ai](https://link.ai-dock
 
 Runtime templates will be made available for these platforms and linked from within the respective container.
 
-Containers will also run locally and on standard cloud platforms, but support will be limited for this use case.
+Containers will also run locally and on standard cloud platforms, but support will be limited for this use case as an all-in-one container may not be the best fit.  However, `docker-compose.yaml` files will be provided to assist.
 
 ## Documentation
 
