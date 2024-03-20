@@ -60,4 +60,67 @@ This is a simple webserver acting as a reverse proxy.
 
 Caddy is used to enable authentication for all web services and is installed at `/opt/caddy` inside the container.  To learn more about Caddy and its configuration options you can visit the [project homepage](https://caddyserver.com/).
 
+## Cloudflared
 
+The Cloudflare tunnel daemon will start if you have provided a token with the `CF_TUNNEL_TOKEN` environment variable.
+
+This service allows you to connect to your local services via https without exposing any ports.
+
+You can also create a private network to enable remote connecions to the container at its local address (`172.x.x.x`) if your local machine is running a Cloudflare WARP client.
+
+If you do not wish to provide a tunnel token, you could enable `CF_QUICK_TUNNELS` which will create a throwaway tunnel for your web services.
+
+Secure links can be found in the [service portal](#service-portal) and in the log files at `/var/log/supervisor/quicktunnel-*.log`.
+
+Full documentation for Cloudflare tunnels is [here](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/).
+
+>[!NOTE]  
+>_Cloudflared is included so that secure networking is available in all cloud environments._
+
+>[!WARNING]  
+>You should only provide tunnel tokens in secure cloud environments.
+
+## SSHD
+
+A SSH server will be started if at least one valid public key is found inside the running container in the file `/root/.ssh/authorized_keys`
+
+The server will bind to port `22` unless you specify variable `SSH_PORT`.
+
+There are several ways to get your keys to the container.
+
+- If using docker compose, you can paste your key in the local file `config/authorized_keys` before starting the container.
+ 
+- You can pass the environment variable `SSH_PUBKEY` with your public key as the value.
+
+- Cloud providers often have a built-in method to transfer your key into the container
+
+If you choose not to provide a public key then the SSH server will not be started.
+
+To make use of this service you should map port `22` to a port of your choice on the host operating system.
+
+See [this guide](https://link.ai-dock.org/guide-sshd-do) by DigitalOcean for an excellent introduction to working with SSH servers.
+
+
+## Jupyter Lab / Notebook
+
+The jupyter server will launch a `lab` instance unless you specify `JUPYTER_MODE=notebook`.
+
+Jupyter server will listen on port `8888` unless you have specified an alternative with the `JUPYTER_PORT_HOST` environment variable.
+
+A python kernel will be installed corresponding with the python version of the image.
+
+Jupyter's official documentation is available at https://jupyter.org/
+
+## Syncthing
+
+[Syncthing](https://syncthing.net/) is a peer-to-peer continuous file synchronization program which is very useful for efficiently transporting your work files from a local workstation to a remote container instance.  As the files are sync'd in real-time there is no need for a separate download to retrieve the files.
+
+## Logtail
+
+This script follows and prints the log files for each of the above services to stdout. This allows you to follow the progress of all running services through docker's own logging system.
+
+If you are logged into the container you can follow the logs by running `logtail.sh` in your shell.
+
+## Storage Monitor
+
+This service detects changes to files in `$WORKSPACE/storage` and creates symbolic links to the application directories defined in `/opt/ai-dock/storage_monitor/etc/mappings.sh`
