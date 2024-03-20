@@ -2,7 +2,7 @@ All AI-Dock containers bundle a common set of software packages to provide a con
 
 ## AI Dock Service Portal
 
-The service portal is comprised of four parts which are designed to tie the user experience together.
+The service portal is comprised of four parts which are designed to tie the user experience together. By default it will be exposed on port `1111` unless overridden with environment variable `SERVICEPORTAL_PORT_HOST`.
 
 ### Login
 
@@ -53,3 +53,11 @@ All running processes are managed by `supervisord`.  The web based process manag
 
 >[!NOTE]  
 >The screenshots provided in this section are from [ai-dock/linux-desktop](https://github.com/ai-dock/linux-desktop). Not all services listed will be present in non-desktop containers
+
+## Caddy
+
+This is a simple webserver acting as a reverse proxy.
+
+Caddy is used to enable authentication for all web services and is installed at `/opt/caddy` inside the container.  To learn more about Caddy and its configuration options you can visit the [project homepage](https://caddyserver.com/).
+
+
