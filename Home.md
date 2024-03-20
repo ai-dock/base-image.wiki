@@ -1,4 +1,4 @@
-# About AI-Dock
+## About AI-Dock
 
 AI-Dock is an effort to containerise popular GPU-based AI & Machine Learning applications for use in the cloud.  The goal is to enable users who may not be able to afford the hardware required to run such applications to avoid being 'left behind' as technology advances.
 
