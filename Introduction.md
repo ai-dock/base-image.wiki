@@ -17,3 +17,11 @@ Containers will also run locally and on standard cloud platforms, but support wi
 ## Documentation
 
 All AI-Dock containers extend this (base-image) container so many of the configurable options will be the same regardless of which bundled application you are running.  Those shared options will be documented in this wiki.  Options which are specific to the bundled application(s) will be documented in the wiki for that particular container.
+
+## Security
+
+These containers are interactive and will not drop root privileges. You should ensure that your docker daemon runs as an unprivileged user.
+
+A normal system user will be created at runtime.  This should be considered a convenience rather than a security measure.  The user has unrestricted access to `sudo`.
+
+All exposed web services are protected by a reverse proxy with authentication enabled by default to prevent port scanning applications finding and abusing the services.  You should use HTTPS wherever possible.
