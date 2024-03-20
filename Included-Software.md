@@ -31,7 +31,7 @@ The service list provides a list of running applications and gives up to three l
 
 The `Direct / Default` link will point to the container's IP address and relevant port for the service.
 
-You may also access services using tunnels provided by Cloudflare.  Both named and quick tunnels are available. See the cloudflared section for more details.
+You may also access services using tunnels provided by Cloudflare.  Both named and quick tunnels are available. See the [cloudflared](#cloudflared) section for more details.
 
 
 ### Log Viewer
@@ -70,7 +70,7 @@ You can also create a private network to enable remote connecions to the contain
 
 If you do not wish to provide a tunnel token, you could enable `CF_QUICK_TUNNELS` which will create a throwaway tunnel for your web services.
 
-Secure links can be found in the [service portal](#service-portal) and in the log files at `/var/log/supervisor/quicktunnel-*.log`.
+Secure links can be found in the [service portal](#serviceportal) and in the log files at `/var/log/supervisor/quicktunnel-*.log`.
 
 Full documentation for Cloudflare tunnels is [here](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/).
 
