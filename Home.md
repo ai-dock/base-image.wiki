@@ -10,7 +10,7 @@ While this approach may not fit well with the Docker principle of 'one container
 
 AI-Dock containers are primarily built for use at [Vast.ai](https://link.ai-dock.org/vast.ai) which is a large open marketplace for GPU enabled hardware.  Containers are also tested for compatibility with [RunPod.io](https://link.ai-dock.org/runpod.io).
 
-Runtime templates will be made available for these platforms and linked from within the respective container.
+Runtime templates will be made available for these platforms and linked from within the respective image repository.
 
 Containers will also run locally and on standard cloud platforms, but support will be limited for this use case as an all-in-one container may not be the best fit.  However, `docker-compose.yaml` files will be provided to assist.
 
