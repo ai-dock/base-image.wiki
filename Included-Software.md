@@ -2,7 +2,7 @@ All AI-Dock containers bundle a common set of software packages to provide a con
 
 ## All Containers
 
-The following software is installed in all containers.
+The following software is installed in all containers. For additional software installed in desktop containers, see [this section](#desktop-containers).
 
 ### AI Dock Service Portal
 
@@ -131,7 +131,7 @@ This service detects changes to files in `$WORKSPACE/storage` and creates symbol
 
 ## Desktop Containers
 
-The following software is installed in all containers based on [ai-dock/linux-desktop](https://github.com/ai-dock/linux-desktop)
+The following software is installed in all containers based on [ai-dock/linux-desktop](https://github.com/ai-dock/linux-desktop). This is in addition to the software detailed in [this section](#all-containers).
 
 ### Selkies-gstreamer
 
