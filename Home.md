@@ -16,7 +16,7 @@ Containers will also run locally and on standard cloud platforms, but support wi
 
 ## Documentation
 
-All AI-Dock containers extend this (base-image) container so many of the configurable options will be the same regardless of which bundled application you are running.  Those shared options will be documented in this wiki.  Options which are specific to the bundled application(s) will be documented in the wiki for that particular container.
+All AI-Dock containers extend this (base-image) container so many of the configurable options will be the same regardless of which bundled application you are running.  Those shared options will be documented in this wiki.  Options which are specific to the bundled application(s) will be documented in the `README.md` file for that particular container.
 
 ## Security
 
